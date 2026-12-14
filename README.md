@@ -42,7 +42,7 @@ El botón **Nuevo movimiento** permite registrar otro ingreso o gasto. La búsqu
 
 ## Pantallas de referencia de la Tarea 5
 
-Estas imágenes corresponden a la entrega anterior; la Tarea 6 conserva el diseño pero cambia el almacenamiento. Las siguientes imágenes fueron **renderizadas externamente desde los layouts y el código actuales en un entorno Android API 28**, usando datos ficticios. El generador de imágenes no forma parte del código ni de las dependencias entregadas. Los formularios y la lista permiten desplazarse. Por separado, probé el flujo actualizado en mi teléfono HONOR y confirmé que funciona como esperaba.
+Estas imágenes corresponden a la entrega anterior; la Tarea 6 conserva el diseño pero cambia el almacenamiento. Las imágenes se generaron a partir del diseño y código de la Tarea 5 con datos ficticios; no corresponden a la ejecución de la Tarea 6. La versión actual se probó directamente en el HONOR 600.
 
 | Resumen mensual | Movimientos: lista con ID y nombre |
 | --- | --- |
@@ -121,7 +121,7 @@ Kotlin, XML, Activities, Intent, RecyclerView, ViewModel, Repository, Room, DAO,
 | Código en inglés | Identificadores de clases, variables y funciones en inglés. |
 | README actualizado | Cambios, estructura, pruebas y pendientes. |
 | Video y enlace | Pendientes de grabar y agregar. |
-| PR hacia main | Rama publicada; PR hacia main y revisión del profesor. |
+| PR hacia main | [Pull Request #3](https://github.com/MarioEspinoza16/TareasAppsMoviles/pull/3), con revisión solicitada al profesor. |
 
 ## Funcionalidades pendientes
 
@@ -151,8 +151,25 @@ Desde PowerShell, en la raíz del proyecto:
 .\gradlew.bat connectedDebugAndroidTest
 ```
 
-La compilación, las pruebas unitarias y Lint finalizaron correctamente (`BUILD SUCCESSFUL`). Probé las ocho operaciones manuales en mi HONOR 600, incluida la persistencia de los movimientos después de forzar la detención y reabrir la aplicación. La prueba instrumentada todavía está pendiente y requiere un dispositivo o emulador conectado. Los resultados y pendientes están en [VALIDATION.md](docs/VALIDATION.md), y el recorrido para probar la app está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
+La compilación, las pruebas unitarias y Lint finalizaron correctamente (`BUILD SUCCESSFUL`).
+
+### Pruebas realizadas en el HONOR 600
+
+| Prueba | Resultado |
+| --- | --- |
+| Registrar un ingreso de ₡25 000 | Correcto |
+| Registrar un gasto de ₡10 000 | Correcto |
+| Comprobar el saldo mensual de ₡15 000 | Correcto |
+| Buscar un movimiento por ID | Correcto |
+| Editar y confirmar la actualización | Correcto |
+| Eliminar y confirmar la eliminación | Correcto |
+| Forzar la detención de la aplicación | Correcto |
+| Abrir nuevamente la aplicación y verificar los datos | Correcto |
+
+**Resultado: 8 de 8 pruebas manuales correctas.** La última prueba confirma que los movimientos se mantienen en la base local al terminar el proceso de la aplicación.
+
+La prueba instrumentada todavía está pendiente y requiere un dispositivo o emulador conectado. Los resultados y pendientes están en [VALIDATION.md](docs/VALIDATION.md), y el recorrido de prueba está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
 
 ## Entrega y revisión
 
-La rama de trabajo `task6-MarioEspinoza-MiBalance` está publicada. Se parte de la Tarea 5 porque los PR anteriores todavía están abiertos. El PR se dirige a `main` y el revisor es el profesor **ebarahonautn**. Falta agregar el enlace del video y entregar el enlace del PR en el campus. Esperar la aprobación del profesor antes de fusionar.
+La rama de trabajo `task6-MarioEspinoza-MiBalance` está publicada. Se parte de la Tarea 5 porque los PR anteriores todavía están abiertos. Mi [Pull Request #3](https://github.com/MarioEspinoza16/TareasAppsMoviles/pull/3) se dirige a `main` y la revisión fue solicitada al profesor **ebarahonautn**. Falta agregar el enlace del video y entregar el enlace del PR en el campus. Esperar la aprobación del profesor antes de fusionar.
