@@ -7,7 +7,7 @@
 - Added a database test to check CRUD and persistence after reopening the database.
 - Updated the README and manual test instructions.
 
-Pending: run the instrumented Room test on a connected device and add the demo video link to README.
+Pending: add the demo video link to README.
 
 Target: main. Branch/title: task6-MarioEspinoza-MiBalance. Reviewer: ebarahonautn. Merge only after professor approval.
 
@@ -15,3 +15,4 @@ Target: main. Branch/title: task6-MarioEspinoza-MiBalance. Reviewer: ebarahonaut
 - Gradle build completed successfully.
 - All 8 manual tests passed on HONOR 600.
 - Room database persistence verified after force stopping and reopening the app.
+- Room instrumented test passed on the Medium_Phone AVD (Android 17) and HONOR 600 (Android 16).

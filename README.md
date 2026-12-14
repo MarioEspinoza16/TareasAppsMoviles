@@ -126,7 +126,6 @@ Kotlin, XML, Activities, Intent, RecyclerView, ViewModel, Repository, Room, DAO,
 ## Funcionalidades pendientes
 
 - Grabar el video mostrando el CRUD, la búsqueda y la persistencia; agregar su enlace aquí.
-- Ejecutar la prueba instrumentada de Room en el teléfono o emulador; la prueba manual de persistencia ya se completó.
 - Adjuntar el enlace del Pull Request en el campus después de solicitar revisión al profesor.
 - Las propuestas de comprobantes y mapa de los diseños iniciales quedan fuera de esta entrega.
 
@@ -168,7 +167,11 @@ La compilación, las pruebas unitarias y Lint finalizaron correctamente (`BUILD 
 
 **Resultado: 8 de 8 pruebas manuales correctas.** La última prueba confirma que los movimientos se mantienen en la base local al terminar el proceso de la aplicación.
 
-La prueba instrumentada todavía está pendiente y requiere un dispositivo o emulador conectado. Los resultados y pendientes están en [VALIDATION.md](docs/VALIDATION.md), y el recorrido de prueba está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
+### Prueba instrumentada de Room
+
+Ejecuté `connectedDebugAndroidTest` en el emulador Medium_Phone (AVD, Android 17) y en el teléfono HONOR 600 (VKJ-NX9, Android 16). La prueba de Room pasó en ambos dispositivos, con resultado `BUILD SUCCESSFUL` en 23 segundos. Se verificó el CRUD y la persistencia al reabrir la base de datos de prueba, sin afectar los datos reales de la aplicación.
+
+ Los resultados y pendientes están en [VALIDATION.md](docs/VALIDATION.md), y el recorrido de prueba está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
 
 ## Entrega y revisión
 
