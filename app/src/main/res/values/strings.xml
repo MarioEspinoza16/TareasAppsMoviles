@@ -58,7 +58,7 @@
     <string name="odometer_value">Odometer: %1$s km</string>
     <string name="liters_value">Fuel: %1$s L</string>
     <string name="loading">Loading…</string>
-    <string name="privacy_note">Transactions are kept only during this app session.</string>
+    <string name="privacy_note">Transactions are stored on this device.</string>
     <string name="previous_short" translatable="false">‹</string>
     <string name="next_short" translatable="false">›</string>
     <string name="signed_income_amount">+ %1$s</string>
@@ -85,4 +85,5 @@
     <string name="error_search_id">Enter a valid transaction ID, for example 1.</string>
     <string name="error_name">Enter a name or description for the transaction.</string>
     <string name="month_label">Month: %1$s</string>
+    <string name="database_error">Could not access the database. Please try again.</string>
 </resources>

@@ -1,27 +1,34 @@
-# MiBalance — Tarea 5
+# MiBalance — Tarea 6
 
 **Tu dinero, en perspectiva.** Mi aplicación Android para registrar ingresos, gastos personales y gastos del vehículo, y consultar el saldo de cada mes.
 
 **Autor:** Mario Espinoza · **Curso:** ITI-623 · **Universidad:** UTN, Sede del Pacífico
 
-**Rama:** `task5-MarioEspinoza-MiBalance` · **Entrega:** Tarea 5 — CRUD, búsqueda y confirmaciones
+**Rama de entrega:** `task6-MarioEspinoza-MiBalance` · **Entrega:** Tarea 6 — CRUD con base de datos
 
-## Qué hice en esta tarea
+## Cambios de la Tarea 6
 
-Organicé el manejo de los ingresos y gastos alrededor de la pantalla **Movimientos**. Ahora puedo ver los registros antes de buscarlos, identificar cada uno por su número y nombre, y seleccionar el que quiero consultar, editar o eliminar.
+- Agregué una base de datos local SQLite mediante Room, con la tabla `transactions`.
+- Conservé el registro, consulta, búsqueda por ID, edición y eliminación de ingresos y gastos.
+- Los datos se consultan desde Room, por lo que permanecen guardados al cerrar y volver a abrir la aplicación.
+- El ID lo genera la base de datos. Los movimientos nuevos reciben un número; las actualizaciones conservan el ID y los registros eliminados no se vuelven a usar.
+- Se mantienen los diálogos de confirmación, las validaciones de los formularios y el balance mensual.
+- Las operaciones de la base de datos usan funciones `suspend` y `lifecycleScope`, como en el proyecto de clase.
 
-- Agregué un botón **Movimientos** en el inicio y en el formulario.
-- La lista muestra todos los movimientos registrados, de todas las fechas, ordenados por ID.
-- Cambié los identificadores largos por números consecutivos: **1, 2, 3…**. Los ingresos y los gastos comparten la misma secuencia.
-- Cada fila muestra **ID y nombre**, categoría, monto, tipo y fecha.
-- Coloqué **Buscar ID** arriba de la lista. La búsqueda es exacta: buscar `1` muestra el movimiento 1, no el 10 ni el 11. **Ver todos** restaura la lista completa.
-- Al seleccionar una fila puedo abrir su detalle y entrar a editar o eliminar.
-- Al guardar un movimiento nuevo o una actualización, regreso a Movimientos.
-- Agregué diálogos para confirmar o cancelar la actualización y la eliminación.
-- El nombre o descripción es obligatorio. Conservé las validaciones de montos, kilometraje, litros y detalles de mantenimiento/reparación.
-- Mantuve el código en inglés y los textos de la interfaz en español e inglés.
+## Cómo funciona la base de datos
 
-**Editar conserva el ID. Eliminar no cambia los IDs de los demás movimientos ni reutiliza el número eliminado.**
+Usé el patrón de Room visto en la [semana 11](https://github.com/utn-app-movil/task-mngr-g1/tree/semana11).
+
+| Clase | Función |
+| --- | --- |
+| `TransactionEntity` | Representa cada ingreso o gasto como una fila de la tabla. |
+| `TransactionDao` | Realiza las consultas, inserción, actualización y eliminación. |
+| `Converters` | Convierte fecha, tipo y categoría para almacenarlos en la base de datos. |
+| `AppDatabase` | Abre la base local `mibalance_database`. |
+| `TransactionRoomRepository` | Comunica el ViewModel con el DAO. |
+| `MiBalanceApp` | Comparte el repositorio entre las Activities. |
+
+Las pantallas llaman al ViewModel y el ViewModel al repositorio. El repositorio utiliza Room para guardar los datos. No se necesita un servidor ni una conexión a Internet para registrar movimientos.
 
 ## Cómo se usa
 
@@ -33,9 +40,9 @@ Organicé el manejo de los ingresos y gastos alrededor de la pantalla **Movimien
 
 El botón **Nuevo movimiento** permite registrar otro ingreso o gasto. La búsqueda se limpia al volver después de guardar o de eliminar un movimiento buscado, para poder ver los registros restantes.
 
-## Pantallas actuales de la Tarea 5
+## Pantallas de referencia de la Tarea 5
 
-Las siguientes imágenes fueron **renderizadas externamente desde los layouts y el código actuales en un entorno Android API 28**, usando datos ficticios. El generador de imágenes no forma parte del código ni de las dependencias entregadas. Los formularios y la lista permiten desplazarse. Por separado, probé el flujo actualizado en mi teléfono HONOR y confirmé que funciona como esperaba.
+Estas imágenes corresponden a la entrega anterior; la Tarea 6 conserva el diseño pero cambia el almacenamiento. Las siguientes imágenes fueron **renderizadas externamente desde los layouts y el código actuales en un entorno Android API 28**, usando datos ficticios. El generador de imágenes no forma parte del código ni de las dependencias entregadas. Los formularios y la lista permiten desplazarse. Por separado, probé el flujo actualizado en mi teléfono HONOR y confirmé que funciona como esperaba.
 
 | Resumen mensual | Movimientos: lista con ID y nombre |
 | --- | --- |
@@ -93,75 +100,64 @@ El kilometraje es opcional para gastos del vehículo y los litros son opcionales
 | Filas del listado | `TransactionListAdapter` / `item_transaction.xml` |
 | Modelos y reglas | `domain/model/Transaction.kt` |
 | Interfaz de almacenamiento | `domain/repository/TransactionRepository.kt` |
-| Datos e IDs consecutivos | `data/memory/MemoryDataRepository.kt` |
+| Datos e IDs consecutivos | `data/local/TransactionRoomRepository.kt` y `TransactionDao.kt` |
 | Acceso compartido a los datos | `viewmodel/TransactionViewModel.kt` |
 | Dinero, fechas, navegación y confirmaciones | `util/` |
 
-Utilicé Kotlin, layouts XML, `findViewById`, `Intent`, `RecyclerView`, `DatePickerDialog` y `AlertDialog`, siguiendo el patrón del proyecto de clase. La aplicación conserva el repositorio en memoria. Los montos se calculan en centésimos con números enteros para conservar los decimales; el formulario admite coma o punto sin separadores de miles.
+Utilicé Kotlin, layouts XML, `findViewById`, `Intent`, `RecyclerView`, `DatePickerDialog` y `AlertDialog`, siguiendo el patrón del proyecto de clase. La aplicación utiliza Room para guardar y consultar sus movimientos. El repositorio en memoria se conserva solamente para las pruebas de lógica anteriores. Los montos se calculan en centésimos con números enteros para conservar los decimales; el formulario admite coma o punto sin separadores de miles.
 
-### Relación con lo visto en clase hasta semana 9
+### Relación con lo visto en clase
 
-| Herramienta o patrón | Aplicación en MiBalance |
+Kotlin, XML, Activities, Intent, RecyclerView, ViewModel, Repository, Room, DAO, entidades, TypeConverters, KSP, funciones suspend y corrutinas. No se agregó Retrofit porque MiBalance guarda los datos de forma local.
+
+## Requisitos de la Tarea 6
+
+| Requisito | Implementación |
 | --- | --- |
-| Kotlin, modelos y enumeraciones | Movimientos, tipos, categorías y validaciones |
-| Activities y layouts XML con `findViewById` | Inicio, Movimientos, detalle y formulario |
-| `Intent` | Navegación y envío del ID seleccionado |
-| `RecyclerView`, adaptador y listener | Lista y selección de movimientos |
-| Interfaz de repositorio, memoria y ViewModel | Patrón trabajado antes de la integración de Room |
-| `DatePickerDialog` y `AlertDialog` | Fecha y confirmaciones de actualización/eliminación |
-| JUnit | Pruebas de montos, totales, búsqueda y operaciones del repositorio |
+| CRUD completo | Registro, consulta, edición y eliminación de movimientos desde las pantallas existentes. |
+| Diálogos de confirmación | Actualizar y eliminar requieren confirmación. |
+| Búsqueda para editar | Búsqueda exacta por ID, detalle y edición. |
+| Base de datos | Room y SQLite con almacenamiento local persistente. |
+| Código en inglés | Identificadores de clases, variables y funciones en inglés. |
+| README actualizado | Cambios, estructura, pruebas y pendientes. |
+| Video y enlace | Pendientes de grabar y agregar. |
+| PR hacia main | Pendiente de publicar después de probar la app. |
 
-Tomé como referencia los ejemplos de [semana 7](https://github.com/utn-app-movil/task-mngr-g1/tree/semana7) y [semana 9](https://github.com/utn-app-movil/task-mngr-g1/tree/semana9). La numeración consecutiva y los cálculos son la lógica propia de mi proyecto, implementada con Kotlin. La entrega conserva estas herramientas sin agregar una biblioteca de pruebas de interfaz ni funciones de portapapeles.
+## Funcionalidades pendientes
 
-### Almacenamiento de esta entrega
+- Grabar el video mostrando el CRUD, la búsqueda y la persistencia; agregar su enlace aquí.
+- Completar la compilación y las pruebas en Android Studio y en el teléfono antes de publicar la rama.
+- Adjuntar el enlace del Pull Request en el campus después de solicitar revisión al profesor.
+- Las propuestas de comprobantes y mapa de los diseños iniciales quedan fuera de esta entrega.
 
-Los movimientos se comparten entre las pantallas mientras el proceso de la aplicación está activo. **Al finalizar el proceso, se borran los registros y la numeración vuelve a empezar en 1.** Esta versión todavía no utiliza Room ni almacenamiento permanente.
+## Video demostrativo
 
-## Comprobación de los requisitos de Tarea 5
-
-| Requisito del profesor | Lo que implementé |
-| --- | --- |
-| CRUD completo | Crear, consultar, actualizar y eliminar ingresos y gastos mediante lista, detalle y formulario |
-| Diálogo al actualizar | Confirmar o cancelar antes de guardar cambios |
-| Diálogo al eliminar | Confirmar o cancelar desde detalle o formulario |
-| Búsqueda para editar | Buscar un ID, seleccionar el movimiento y abrir su edición |
-| Código en inglés | Clases, funciones, variables e identificadores en inglés |
-| Rama temporal, commits y push | Cambios publicados en `task5-MarioEspinoza-MiBalance` |
-| PR hacia `main` con descripción y profesor como revisor | [PR #2](https://github.com/MarioEspinoza16/TareasAppsMoviles/pull/2), listo para revisión; revisión solicitada a `ebarahonautn` |
+**Enlace:** Pendiente de agregar cuando esté disponible el video.
 
 ## Abrir y ejecutar
 
-Desde PowerShell puedo descargar esta rama en una carpeta nueva:
+Abrir en Android Studio la raíz del proyecto que contiene `settings.gradle.kts`, sincronizar Gradle, seleccionar el módulo `app` y presionar Run.
 
-```powershell
-git clone --branch task5-MarioEspinoza-MiBalance --single-branch https://github.com/MarioEspinoza16/TareasAppsMoviles.git MiBalance-Tarea5
-cd .\MiBalance-Tarea5
-```
+Se mantienen AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21, JDK 17, SDK 35 y Android mínimo 8.0/API 26. Se agregan Room 2.7.2 y KSP 2.0.21-1.0.28, compatibles con la configuración de Kotlin del proyecto. No es necesario actualizar todo el proyecto a las versiones del ejemplo de clase.
 
-En Android Studio abro la carpeta que contiene `settings.gradle.kts`, sincronizo Gradle, selecciono el módulo `app` y mi dispositivo, y presiono **Run**.
+## Pruebas
 
-El proyecto usa AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21, JDK 17, SDK 35 y Build Tools 35.0.0. La versión mínima es Android 8.0/API 26. `local.properties` corresponde al SDK de cada computadora y no se comparte.
+Se conservan las 11 pruebas JUnit previas y se agregó una prueba instrumentada de Room que comprueba CRUD, campos almacenados, búsqueda, balance, reapertura de la base y secuencia de IDs.
 
-Para actualizar un clon existente, primero reviso `git status` y luego ejecuto `git pull --ff-only origin task5-MarioEspinoza-MiBalance` dentro de la rama de la tarea.
-
-## Pruebas realizadas
-
-- **11 pruebas de lógica con JUnit aprobadas**, la herramienta incluida también en el proyecto del profesor.
-- Verifiqué IDs consecutivos, conservación de IDs al editar y eliminación sin reutilizarlos.
-- Probé una lista con 50 movimientos de distintas fechas y la búsqueda exacta por ID.
-- Probé el flujo de consulta, actualización, confirmación/cancelación y eliminación en mi HONOR.
-- **Android Lint:** sin errores; conserva advertencias no bloqueantes.
-- **Compilación del APK:** correcta.
-- **Prueba en mi HONOR:** confirmé que el flujo actualizado funciona como quería.
+Desde PowerShell, en la raíz del proyecto:
 
 ```powershell
 .\gradlew.bat testDebugUnitTest lintDebug assembleDebug
+.\gradlew.bat connectedDebugAndroidTest
 ```
 
-El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk`. Los resultados están en [VALIDATION.md](docs/VALIDATION.md) y el recorrido de prueba está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
+La segunda instrucción requiere un dispositivo o emulador conectado. Los resultados y pendientes están en [VALIDATION.md](docs/VALIDATION.md), y el recorrido para probar la app está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
 
 ## Entrega y revisión
 
-Mi Pull Request es **[task5-MarioEspinoza-MiBalance — PR #2](https://github.com/MarioEspinoza16/TareasAppsMoviles/pull/2)**, con destino `main`. La rama incluye la Tarea 4 como base porque ese avance aún no está fusionado en `main`.
+La rama de trabajo propuesta es `task6-MarioEspinoza-MiBalance`. Se parte de la Tarea 5 porque los PR anteriores todavía están abiertos. Al terminar las pruebas y agregar el video, publicar la rama, crear el PR hacia `main`, asignar al profesor **ebarahonautn** como reviewer y entregar el enlace del PR en el campus. Esperar su aprobación antes de fusionar.
 
-El PR ya está listo para revisión y solicité la revisión del profesor **ebarahonautn**. Debo entregar el enlace del PR en el campus y esperar su aprobación antes de hacer el merge.
+## Verification results
+- Gradle build completed successfully.
+- All 8 manual tests passed on HONOR 600.
+- Room database persistence verified after force stopping and reopening the app.

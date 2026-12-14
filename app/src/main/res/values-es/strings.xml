@@ -58,7 +58,7 @@
     <string name="odometer_value">Kilometraje: %1$s km</string>
     <string name="liters_value">Gasolina: %1$s L</string>
     <string name="loading">Cargando…</string>
-    <string name="privacy_note">Los movimientos se guardan solo durante esta sesión de la app.</string>
+    <string name="privacy_note">Los movimientos se guardan en este dispositivo.</string>
     <string name="signed_income_amount">+ %1$s</string>
     <string name="signed_expense_amount">− %1$s</string>
     <string name="labeled_amount">%1$s  %2$s</string>
@@ -83,4 +83,5 @@
     <string name="error_search_id">Ingresá un ID válido, por ejemplo 1.</string>
     <string name="error_name">Ingresá un nombre o descripción para el movimiento.</string>
     <string name="month_label">Mes: %1$s</string>
+    <string name="database_error">No se pudo acceder a la base de datos. Intentá nuevamente.</string>
 </resources>

@@ -7,11 +7,11 @@ class MemoryDataRepository : TransactionRepository {
     private val items = mutableListOf<Transaction>()
     private var nextId = 1L
 
-    override fun getAll(): List<Transaction> = items.sortedByDescending { it.date }
+    override suspend fun getAll(): List<Transaction> = items.sortedByDescending { it.date }
 
-    override fun findById(id: String): Transaction? = items.find { it.id == id }
+    override suspend fun findById(id: String): Transaction? = items.find { it.id == id }
 
-    override fun save(transaction: Transaction): Transaction {
+    override suspend fun save(transaction: Transaction): Transaction {
         val saved = if (transaction.id.isBlank()) {
             transaction.copy(id = (nextId++).toString())
         } else {
@@ -23,7 +23,7 @@ class MemoryDataRepository : TransactionRepository {
         return saved
     }
 
-    override fun delete(id: String) {
+    override suspend fun delete(id: String) {
         items.removeIf { it.id == id }
     }
 }

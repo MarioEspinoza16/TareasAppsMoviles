@@ -5,6 +5,7 @@ import com.marioespinoza.mibalance.domain.model.*
 import com.marioespinoza.mibalance.util.Money
 import org.junit.Assert.*
 import org.junit.Test
+import kotlinx.coroutines.runBlocking
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -31,20 +32,20 @@ class FinanceTest {
     }
     @Test fun negativeBalanceIsSupported() { assertEquals(-100L, MonthlySummary.from(listOf(expense(100))).balanceMinor) }
     @Test fun emptySummaryIsZero() { assertEquals(0L, MonthlySummary.from(emptyList()).balanceMinor) }
-    @Test fun filtersRespectMonthYearTypeAndCategory() {
+    @Test fun filtersRespectMonthYearTypeAndCategory() = runBlocking {
         val repository = MemoryDataRepository()
         val october = repository.save(expense(100))
         repository.save(expense(200, date = LocalDate.of(2025, 10, 1))); repository.save(expense(300, Category.FOOD))
         assertEquals(listOf(october), repository.find(TransactionFilter(YearMonth.of(2026, 10), TransactionType.EXPENSE, Category.FUEL)))
         assertTrue(repository.find(TransactionFilter(YearMonth.of(2026, 11))).isEmpty())
     }
-    @Test fun updateDoesNotDuplicateAndDeleteRemovesRecord() {
+    @Test fun updateDoesNotDuplicateAndDeleteRemovesRecord() = runBlocking {
         val repository = MemoryDataRepository(); val row = repository.save(expense(100))
         repository.save(row.copy(amountMinor = 200))
         assertEquals(1, repository.getAll().size); assertEquals(200L, repository.findById(row.id)?.amountMinor)
         repository.delete(row.id); assertNull(repository.findById(row.id))
     }
-    @Test fun idsAreSequentialSharedAcrossTypesStableOnUpdateAndNeverReusedAfterDeletion() {
+    @Test fun idsAreSequentialSharedAcrossTypesStableOnUpdateAndNeverReusedAfterDeletion() = runBlocking {
         val repository = MemoryDataRepository()
         val first = repository.save(expense(100))
         val second = repository.save(Transaction(type = TransactionType.INCOME, amountMinor = 200,
@@ -60,7 +61,7 @@ class FinanceTest {
         assertEquals(500L, repository.findById("1")?.amountMinor)
         assertNull(repository.findById("2"))
     }
-    @Test fun idLookupIsExactAndIncludesAllDates() {
+    @Test fun idLookupIsExactAndIncludesAllDates() = runBlocking {
         val repository = MemoryDataRepository()
         repeat(50) { repository.save(expense(100, date = LocalDate.of(2025, 1, 1))) }
         assertEquals("1", repository.findById("1")?.id)

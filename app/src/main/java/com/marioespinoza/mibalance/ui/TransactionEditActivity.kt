@@ -8,6 +8,10 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import android.database.sqlite.SQLiteException
 import com.google.android.material.appbar.MaterialToolbar
 import com.marioespinoza.mibalance.R
 import com.marioespinoza.mibalance.domain.model.Category
@@ -23,10 +27,13 @@ import com.marioespinoza.mibalance.viewmodel.TransactionViewModel
 import java.time.LocalDate
 
 class TransactionEditActivity : AppCompatActivity() {
+    private val viewModel by lazy { ViewModelProvider(this)[TransactionViewModel::class.java] }
     private var type = TransactionType.EXPENSE
     private var category = Category.FUEL
     private var date = LocalDate.now()
     private var existing: Transaction? = null
+    private var loadingId: String? = null
+    private var saving = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,47 +45,56 @@ class TransactionEditActivity : AppCompatActivity() {
         } else {
             intent.getStringExtra("transaction_id")
         }
-        existing = id?.let { TransactionViewModel.getTransaction(it) }
-        if (id != null && existing == null) {
-            toast(R.string.error_not_found)
-            finish()
-            return
-        }
-        val transaction = existing
-        val savedType = savedInstanceState?.getString("type") ?: transaction?.type?.name ?: intent.getStringExtra("type")
-        if (savedType != null) type = TransactionType.valueOf(savedType)
-        val savedCategory = savedInstanceState?.getString("category")
-        category = savedCategory?.let(Category::valueOf) ?: transaction?.category ?: categories().first()
-        val savedDate = savedInstanceState?.getString("date")
-        date = savedDate?.let(LocalDate::parse) ?: transaction?.date ?: date
-        if (transaction != null && savedInstanceState == null) {
-            fillFields(transaction)
-        }
+        loadingId = id
+        lifecycleScope.launch {
+            try {
+                existing = id?.let { viewModel.getTransaction(it) }
+                if (id != null && existing == null) {
+                    toast(R.string.error_not_found)
+                    finish()
+                    return@launch
+                }
+                loadingId = null
+                val transaction = existing
+                val savedType = savedInstanceState?.getString("type") ?: transaction?.type?.name ?: intent.getStringExtra("type")
+                if (savedType != null) type = TransactionType.valueOf(savedType)
+                val savedCategory = savedInstanceState?.getString("category")
+                category = savedCategory?.let(Category::valueOf) ?: transaction?.category ?: categories().first()
+                val savedDate = savedInstanceState?.getString("date")
+                date = savedDate?.let(LocalDate::parse) ?: transaction?.date ?: date
+                if (transaction != null && savedInstanceState?.containsKey("type") != true) {
+                    fillFields(transaction)
+                }
 
-        findViewById<Button>(R.id.type).setOnClickListener {
-            type = if (type == TransactionType.INCOME) TransactionType.EXPENSE else TransactionType.INCOME
-            category = categories().first()
-            showSelection()
-        }
-        findViewById<Button>(R.id.category).setOnClickListener {
-            val choices = categories()
-            category = choices[(choices.indexOf(category) + 1) % choices.size]
-            showSelection()
-        }
-        findViewById<Button>(R.id.date).setOnClickListener {
-            DatePickerDialog(this, { _, year, month, day ->
-                date = LocalDate.of(year, month + 1, day)
+                findViewById<Button>(R.id.type).setOnClickListener {
+                    type = if (type == TransactionType.INCOME) TransactionType.EXPENSE else TransactionType.INCOME
+                    category = categories().first()
+                    showSelection()
+                }
+                findViewById<Button>(R.id.category).setOnClickListener {
+                    val choices = categories()
+                    category = choices[(choices.indexOf(category) + 1) % choices.size]
+                    showSelection()
+                }
+                findViewById<Button>(R.id.date).setOnClickListener {
+                    DatePickerDialog(this@TransactionEditActivity, { _, year, month, day ->
+                        date = LocalDate.of(year, month + 1, day)
+                        showDate()
+                    }, date.year, date.monthValue - 1, date.dayOfMonth).show()
+                }
+                findViewById<Button>(R.id.save).setOnClickListener { save() }
+                findViewById<Button>(R.id.movements).setOnClickListener { openMovements() }
+                findViewById<Button>(R.id.newTransaction).setOnClickListener { clearForm() }
+                findViewById<Button>(R.id.delete).setOnClickListener { deleteTransaction() }
+                findViewById<Button>(R.id.cancel).setOnClickListener { finish() }
+                showMode()
+                showSelection()
                 showDate()
-            }, date.year, date.monthValue - 1, date.dayOfMonth).show()
+            } catch (error: SQLiteException) {
+                toast(R.string.database_error)
+                finish()
+            }
         }
-        findViewById<Button>(R.id.save).setOnClickListener { save() }
-        findViewById<Button>(R.id.movements).setOnClickListener { openMovements() }
-        findViewById<Button>(R.id.newTransaction).setOnClickListener { clearForm() }
-        findViewById<Button>(R.id.delete).setOnClickListener { deleteTransaction() }
-        findViewById<Button>(R.id.cancel).setOnClickListener { finish() }
-        showMode()
-        showSelection()
-        showDate()
     }
 
     private fun categories() = Category.entries.filter { it.type == type }
@@ -141,9 +157,18 @@ class TransactionEditActivity : AppCompatActivity() {
     private fun deleteTransaction() {
         val transaction = existing ?: return
         confirmAction(R.string.confirm_delete, R.string.delete_question, R.string.delete) {
-            TransactionViewModel.removeTransaction(transaction.id)
-            toast(R.string.deleted)
-            openMovements()
+            if (saving) return@confirmAction
+            setSaving(true)
+            lifecycleScope.launch {
+                try {
+                    viewModel.removeTransaction(transaction.id)
+                    toast(R.string.deleted)
+                    openMovements()
+                } catch (error: SQLiteException) {
+                    toast(R.string.database_error)
+                    setSaving(false)
+                }
+            }
         }
     }
 
@@ -212,17 +237,37 @@ class TransactionEditActivity : AppCompatActivity() {
     }
 
     private fun persistTransaction(transaction: Transaction) {
-        if (isFinishing) return
-        TransactionViewModel.saveTransaction(transaction)
-        toast(R.string.saved)
-        openMovements()
+        if (isFinishing || saving) return
+        setSaving(true)
+        lifecycleScope.launch {
+            try {
+                viewModel.saveTransaction(transaction)
+                toast(R.string.saved)
+                openMovements()
+            } catch (error: SQLiteException) {
+                toast(R.string.database_error)
+                setSaving(false)
+            } catch (error: IllegalArgumentException) {
+                toast(R.string.error_not_found)
+                setSaving(false)
+            }
+        }
+    }
+
+    private fun setSaving(value: Boolean) {
+        saving = value
+        listOf(R.id.save, R.id.delete, R.id.movements, R.id.newTransaction, R.id.cancel).forEach {
+            findViewById<Button>(it).isEnabled = !value
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString("editing_id", existing?.id)
-        outState.putString("type", type.name)
-        outState.putString("category", category.name)
-        outState.putString("date", date.toString())
+        outState.putString("editing_id", existing?.id ?: loadingId)
+        if (loadingId == null) {
+            outState.putString("type", type.name)
+            outState.putString("category", category.name)
+            outState.putString("date", date.toString())
+        }
         super.onSaveInstanceState(outState)
     }
 }

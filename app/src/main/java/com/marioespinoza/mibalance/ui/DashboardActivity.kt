@@ -2,10 +2,16 @@ package com.marioespinoza.mibalance.ui
 
 import android.content.Intent
 import android.os.Bundle
+import kotlinx.coroutines.Job
+import com.marioespinoza.mibalance.util.toast
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import android.database.sqlite.SQLiteException
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.marioespinoza.mibalance.R
@@ -22,7 +28,9 @@ import com.marioespinoza.mibalance.viewmodel.TransactionViewModel
 import java.time.YearMonth
 
 class DashboardActivity : AppCompatActivity(), OnTransactionClickListener {
+    private val viewModel by lazy { ViewModelProvider(this)[TransactionViewModel::class.java] }
     private var month = YearMonth.now()
+    private var loadJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,21 +60,28 @@ class DashboardActivity : AppCompatActivity(), OnTransactionClickListener {
     }
 
     private fun load() {
-        val rows = TransactionViewModel.getTransactions(TransactionFilter(month))
-        val summary = MonthlySummary.from(rows)
-        findViewById<TextView>(R.id.month).text = monthText(month)
-        findViewById<TextView>(R.id.balance).text = money(summary.balanceMinor)
-        findViewById<TextView>(R.id.income).text =
-            getString(R.string.labeled_amount, getString(R.string.income_total), money(summary.incomeMinor))
-        findViewById<TextView>(R.id.expenses).text =
-            getString(R.string.labeled_amount, getString(R.string.expense_total), money(summary.expenseMinor))
-        findViewById<TextView>(R.id.vehicle).text =
-            getString(R.string.labeled_amount, getString(R.string.vehicle_total), money(summary.vehicleMinor))
-        findViewById<TextView>(R.id.empty).visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
-        findViewById<TextView>(R.id.categories).text = summary.expensesByCategory.entries.joinToString("\n") {
-            getString(R.string.transaction_meta, getString(it.key.labelRes), money(it.value))
+        loadJob?.cancel()
+        loadJob = lifecycleScope.launch {
+            try {
+                val rows = viewModel.getTransactions(TransactionFilter(month))
+                val summary = MonthlySummary.from(rows)
+                findViewById<TextView>(R.id.month).text = monthText(month)
+                findViewById<TextView>(R.id.balance).text = money(summary.balanceMinor)
+                findViewById<TextView>(R.id.income).text =
+                    getString(R.string.labeled_amount, getString(R.string.income_total), money(summary.incomeMinor))
+                findViewById<TextView>(R.id.expenses).text =
+                    getString(R.string.labeled_amount, getString(R.string.expense_total), money(summary.expenseMinor))
+                findViewById<TextView>(R.id.vehicle).text =
+                    getString(R.string.labeled_amount, getString(R.string.vehicle_total), money(summary.vehicleMinor))
+                findViewById<TextView>(R.id.empty).visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+                findViewById<TextView>(R.id.categories).text = summary.expensesByCategory.entries.joinToString("\n") {
+                    getString(R.string.transaction_meta, getString(it.key.labelRes), money(it.value))
+                }
+                findViewById<RecyclerView>(R.id.recent).adapter = TransactionListAdapter(rows.take(4), this@DashboardActivity)
+            } catch (error: SQLiteException) {
+                toast(R.string.database_error)
+            }
         }
-        findViewById<RecyclerView>(R.id.recent).adapter = TransactionListAdapter(rows.take(4), this)
     }
 
     private fun openForm(type: TransactionType) {

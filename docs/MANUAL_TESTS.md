@@ -1,8 +1,8 @@
-# Pruebas manuales de MiBalance — Tarea 5
+# Pruebas manuales de MiBalance — Tarea 6
 
-Usar datos ficticios. Comprobar el flujo en el HONOR; los mockups son diseños históricos, no evidencias de esta versión.
+Usar datos ficticios. Comprobar el flujo en el HONOR; los mockups y capturas anteriores son referencias históricas, no evidencia de ejecución de esta versión.
 
-1. Abrir la app en una sesión nueva. Debe verse el botón Movimientos cerca de Agregar ingreso/gasto. Movimientos muestra una lista vacía, búsqueda por ID arriba y Nuevo movimiento abajo.
+1. Abrir la aplicación con una instalación de prueba nueva. Usar datos ficticios; no borrar datos reales de una instalación existente. Debe verse el botón Movimientos cerca de Agregar ingreso/gasto. Movimientos muestra una lista vacía, búsqueda por ID arriba y Nuevo movimiento abajo.
 2. Agregar ingreso de ₡25 000 con nombre `Trabajo del día`. Al guardar, se abre Movimientos y aparece `ID: 1` junto al nombre.
 3. Agregar gasto de ₡12 500,50 con nombre `Gasolina Barranca`. Debe regresar a la lista con IDs 1 y 2. Ingresos y gastos comparten la misma secuencia.
 4. Agregar un movimiento con fecha del año pasado. Debe aparecer también en Movimientos, con ID 3. La lista está ordenada por ID y no se limita al mes actual.
@@ -16,4 +16,6 @@ Usar datos ficticios. Comprobar el flujo en el HONOR; los mockups son diseños h
 12. Probar Nuevo movimiento desde edición, girar el teléfono antes de guardar y comprobar que no sobrescribe el movimiento anterior.
 13. Registrar o editar desde la lista después de una búsqueda: al guardar debe volver a mostrar todos los movimientos.
 14. Probar los textos en español e inglés. El código conserva identificadores en inglés.
-15. Finalizar el proceso desde ajustes de Android y volver a abrir: registros y contador se reinician porque esta entrega conserva el repositorio en memoria.
+15. Finalizar el proceso desde ajustes de Android (Forzar detención, sin borrar datos) y volver a abrir: los movimientos, modificaciones, eliminaciones y saldo deben mantenerse. Agregar otro registro y comprobar que recibe un ID nuevo.
+
+16. En Android Studio, abrir App Inspection > Database Inspector con la aplicación ejecutándose. Seleccionar mibalance_database y ejecutar: `SELECT * FROM transactions ORDER BY id;` Comprobar que las filas coinciden con lo mostrado en la aplicación.

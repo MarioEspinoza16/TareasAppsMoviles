@@ -4,9 +4,9 @@ import com.marioespinoza.mibalance.domain.model.Transaction
 import com.marioespinoza.mibalance.domain.model.TransactionFilter
 
 interface TransactionRepository {
-    fun getAll(): List<Transaction>
-    fun findById(id: String): Transaction?
-    fun save(transaction: Transaction): Transaction
-    fun delete(id: String)
-    fun find(filter: TransactionFilter): List<Transaction> = getAll().filter(filter::matches)
+    suspend fun getAll(): List<Transaction>
+    suspend fun findById(id: String): Transaction?
+    suspend fun save(transaction: Transaction): Transaction
+    suspend fun delete(id: String)
+    suspend fun find(filter: TransactionFilter): List<Transaction> = getAll().filter(filter::matches)
 }

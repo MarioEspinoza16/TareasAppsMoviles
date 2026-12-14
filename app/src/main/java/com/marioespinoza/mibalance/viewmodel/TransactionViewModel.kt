@@ -1,25 +1,23 @@
 package com.marioespinoza.mibalance.viewmodel
 
-import androidx.lifecycle.ViewModel
-import com.marioespinoza.mibalance.data.memory.MemoryDataRepository
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import com.marioespinoza.mibalance.MiBalanceApp
 import com.marioespinoza.mibalance.domain.model.Transaction
 import com.marioespinoza.mibalance.domain.model.TransactionFilter
-import com.marioespinoza.mibalance.domain.repository.TransactionRepository
 
-class TransactionViewModel : ViewModel() {
-    companion object {
-        private val repository: TransactionRepository = MemoryDataRepository()
+class TransactionViewModel(application: Application) : AndroidViewModel(application) {
+    private val repository = (application as MiBalanceApp).transactionRepository
 
-        fun getTransactions(filter: TransactionFilter): List<Transaction> = repository.find(filter)
+    suspend fun getTransactions(filter: TransactionFilter): List<Transaction> = repository.find(filter)
 
-        fun getTransaction(id: String): Transaction? = repository.findById(id)
+    suspend fun getTransaction(id: String): Transaction? = repository.findById(id)
 
-        fun getAllTransactions(): List<Transaction> = repository.getAll()
+    suspend fun getAllTransactions(): List<Transaction> = repository.getAll()
 
-        fun saveTransaction(transaction: Transaction): Transaction = repository.save(transaction)
+    suspend fun saveTransaction(transaction: Transaction): Transaction = repository.save(transaction)
 
-        fun removeTransaction(id: String) {
-            repository.delete(id)
-        }
+    suspend fun removeTransaction(id: String) {
+        repository.delete(id)
     }
 }
