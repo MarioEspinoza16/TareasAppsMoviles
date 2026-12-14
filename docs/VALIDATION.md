@@ -11,8 +11,10 @@
 - Se comprobaron los archivos de origen contra los blobs de GitHub de la rama Tarea 5.
 - El parche se aplicó correctamente sobre una copia limpia de los archivos originales de Tarea 5; git diff --check no encontró errores.
 - Se validaron los 14 archivos XML y se probaron las tres consultas del DAO con una base SQLite de prueba equivalente (registro, consulta exacta, edición, eliminación, reapertura y secuencia). Esto no ejecuta el código Room generado ni reemplaza una compilación.
-- Se intentó ejecutar Gradle, pero la descarga de Gradle 8.9 falló con Network is unreachable. No se ha compilado la Tarea 6 ni ejecutado las pruebas JUnit, instrumentadas o manuales en Android.
-- No se han tomado capturas de esta versión ni grabado el video.
+- En la computadora con Windows se ejecutó `testDebugUnitTest lintDebug assembleDebug` con resultado `BUILD SUCCESSFUL`.
+- Las ocho pruebas manuales se completaron correctamente en el HONOR 600: crear ingreso, crear gasto, comprobar el saldo, buscar por ID, actualizar, eliminar, forzar la detención y volver a abrir la aplicación sin pérdida de datos.
+- La prueba instrumentada de Room aún está pendiente.
+- El video demostrativo está pendiente.
 
 ## Comandos desde PowerShell
 
@@ -21,11 +23,6 @@
 .\gradlew.bat connectedDebugAndroidTest
 ```
 
-La prueba instrumentada requiere el teléfono o emulador conectado. Usa una base de prueba distinta de la base de datos real de MiBalance. Verificar también el recorrido manual antes de publicar la rama.
+La prueba instrumentada requiere el teléfono o emulador conectado. Usa una base de prueba distinta de la base de datos real de MiBalance. El recorrido manual principal ya se completó.
 
-Los resultados de compilación y las 11 pruebas aprobadas el 19 de noviembre de 2026 pertenecen a la Tarea 5, no a esta entrega.
-
-## Verification results
-- Gradle build completed successfully.
-- All 8 manual tests passed on HONOR 600.
-- Room database persistence verified after force stopping and reopening the app.
+Los resultados históricos de la Tarea 5 constan en su rama de entrega.

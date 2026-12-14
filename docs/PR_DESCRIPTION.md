@@ -7,7 +7,7 @@
 - Added a database test to check CRUD and persistence after reopening the database.
 - Updated the README and manual test instructions.
 
-Pending before publication: run the build, tests and device checks, and add the demo video link to README.
+Pending: run the instrumented Room test on a connected device and add the demo video link to README.
 
 Target: main. Branch/title: task6-MarioEspinoza-MiBalance. Reviewer: ebarahonautn. Merge only after professor approval.
 

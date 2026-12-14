@@ -121,12 +121,12 @@ Kotlin, XML, Activities, Intent, RecyclerView, ViewModel, Repository, Room, DAO,
 | Código en inglés | Identificadores de clases, variables y funciones en inglés. |
 | README actualizado | Cambios, estructura, pruebas y pendientes. |
 | Video y enlace | Pendientes de grabar y agregar. |
-| PR hacia main | Pendiente de publicar después de probar la app. |
+| PR hacia main | Rama publicada; PR hacia main y revisión del profesor. |
 
 ## Funcionalidades pendientes
 
 - Grabar el video mostrando el CRUD, la búsqueda y la persistencia; agregar su enlace aquí.
-- Completar la compilación y las pruebas en Android Studio y en el teléfono antes de publicar la rama.
+- Ejecutar la prueba instrumentada de Room en el teléfono o emulador; la prueba manual de persistencia ya se completó.
 - Adjuntar el enlace del Pull Request en el campus después de solicitar revisión al profesor.
 - Las propuestas de comprobantes y mapa de los diseños iniciales quedan fuera de esta entrega.
 
@@ -151,13 +151,8 @@ Desde PowerShell, en la raíz del proyecto:
 .\gradlew.bat connectedDebugAndroidTest
 ```
 
-La segunda instrucción requiere un dispositivo o emulador conectado. Los resultados y pendientes están en [VALIDATION.md](docs/VALIDATION.md), y el recorrido para probar la app está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
+La compilación, las pruebas unitarias y Lint finalizaron correctamente (`BUILD SUCCESSFUL`). Probé las ocho operaciones manuales en mi HONOR 600, incluida la persistencia de los movimientos después de forzar la detención y reabrir la aplicación. La prueba instrumentada todavía está pendiente y requiere un dispositivo o emulador conectado. Los resultados y pendientes están en [VALIDATION.md](docs/VALIDATION.md), y el recorrido para probar la app está en [MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
 
 ## Entrega y revisión
 
-La rama de trabajo propuesta es `task6-MarioEspinoza-MiBalance`. Se parte de la Tarea 5 porque los PR anteriores todavía están abiertos. Al terminar las pruebas y agregar el video, publicar la rama, crear el PR hacia `main`, asignar al profesor **ebarahonautn** como reviewer y entregar el enlace del PR en el campus. Esperar su aprobación antes de fusionar.
-
-## Verification results
-- Gradle build completed successfully.
-- All 8 manual tests passed on HONOR 600.
-- Room database persistence verified after force stopping and reopening the app.
+La rama de trabajo `task6-MarioEspinoza-MiBalance` está publicada. Se parte de la Tarea 5 porque los PR anteriores todavía están abiertos. El PR se dirige a `main` y el revisor es el profesor **ebarahonautn**. Falta agregar el enlace del video y entregar el enlace del PR en el campus. Esperar la aprobación del profesor antes de fusionar.
