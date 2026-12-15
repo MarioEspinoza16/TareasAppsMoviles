@@ -14,7 +14,7 @@
 - En la computadora con Windows se ejecutó `testDebugUnitTest lintDebug assembleDebug` con resultado `BUILD SUCCESSFUL`.
 - Las ocho pruebas manuales se completaron correctamente en el HONOR 600: crear ingreso, crear gasto, comprobar el saldo, buscar por ID, actualizar, eliminar, forzar la detención y volver a abrir la aplicación sin pérdida de datos.
 - La prueba instrumentada `TransactionDatabaseTest` pasó en el emulador Medium_Phone (AVD, Android 17) y en el HONOR 600 (VKJ-NX9, Android 16), una prueba por dispositivo. `connectedDebugAndroidTest` terminó con `BUILD SUCCESSFUL` en 23 segundos.
-- El video demostrativo está pendiente.
+- Video demostrativo: [MiBalance — Tarea 6](https://youtu.be/1T-KP3yj91Y).
 
 ## Comandos desde PowerShell
 

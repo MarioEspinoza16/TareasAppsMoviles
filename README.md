@@ -120,18 +120,17 @@ Kotlin, XML, Activities, Intent, RecyclerView, ViewModel, Repository, Room, DAO,
 | Base de datos | Room y SQLite con almacenamiento local persistente. |
 | Código en inglés | Identificadores de clases, variables y funciones en inglés. |
 | README actualizado | Cambios, estructura, pruebas y pendientes. |
-| Video y enlace | Pendientes de grabar y agregar. |
+| Video y enlace | [Video demostrativo de MiBalance](https://youtu.be/1T-KP3yj91Y) |
 | PR hacia main | [Pull Request #3](https://github.com/MarioEspinoza16/TareasAppsMoviles/pull/3), con revisión solicitada al profesor. |
 
 ## Funcionalidades pendientes
 
-- Grabar el video mostrando el CRUD, la búsqueda y la persistencia; agregar su enlace aquí.
 - Adjuntar el enlace del Pull Request en el campus después de solicitar revisión al profesor.
 - Las propuestas de comprobantes y mapa de los diseños iniciales quedan fuera de esta entrega.
 
 ## Video demostrativo
 
-**Enlace:** Pendiente de agregar cuando esté disponible el video.
+**Enlace:** [Ver video demostrativo de MiBalance — Tarea 6](https://youtu.be/1T-KP3yj91Y)
 
 ## Abrir y ejecutar
 
@@ -175,4 +174,4 @@ Ejecuté `connectedDebugAndroidTest` en el emulador Medium_Phone (AVD, Android 1
 
 ## Entrega y revisión
 
-La rama de trabajo `task6-MarioEspinoza-MiBalance` está publicada. Se parte de la Tarea 5 porque los PR anteriores todavía están abiertos. Mi [Pull Request #3](https://github.com/MarioEspinoza16/TareasAppsMoviles/pull/3) se dirige a `main` y la revisión fue solicitada al profesor **ebarahonautn**. Falta agregar el enlace del video y entregar el enlace del PR en el campus. Esperar la aprobación del profesor antes de fusionar.
+La rama de trabajo `task6-MarioEspinoza-MiBalance` está publicada. Se parte de la Tarea 5 porque los PR anteriores todavía están abiertos. Mi [Pull Request #3](https://github.com/MarioEspinoza16/TareasAppsMoviles/pull/3) se dirige a `main` y la revisión fue solicitada al profesor **ebarahonautn**. El enlace del video ya está incluido. Falta entregar el enlace del PR en el campus. Esperar la aprobación del profesor antes de fusionar.

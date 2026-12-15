@@ -7,7 +7,7 @@
 - Added a database test to check CRUD and persistence after reopening the database.
 - Updated the README and manual test instructions.
 
-Pending: add the demo video link to README.
+Demo video: [MiBalance — Task 6](https://youtu.be/1T-KP3yj91Y).
 
 Target: main. Branch/title: task6-MarioEspinoza-MiBalance. Reviewer: ebarahonautn. Merge only after professor approval.
 
